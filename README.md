@@ -81,6 +81,12 @@ The command is implemented in `src/bin.ts`. `--fail-on` defaults to `breaking`. 
 - Response status codes, security definitions and examples are not compared.
 - Composition keywords (allOf, oneOf, anyOf, not) are compared only as a whole; differences produce one warning and are not analysed further.
 
+## Agent skill
+
+`skill/openapi-diff/` packages the ten rules as an Agent Skill (`SKILL.md`) for Claude Code, Codex and Cursor. It bundles a standard-library Python script, so it runs without installing or building this package. Copy the folder into your agent's skills directory (for example `~/.claude/skills/`) and ask the agent to check an OpenAPI change for breaking changes.
+
+The skill compares JSON specifications only, resolves local references and applies the same rules and severities as this package; YAML input must be converted to JSON first. See `skill/openapi-diff/references/rules.md`.
+
 ## Why not oasdiff
 
 oasdiff is a Go binary, which is awkward to embed in a Node toolchain. This package is a TypeScript library with a small CLI and a single runtime dependency.
