@@ -48,8 +48,15 @@ Each change has `rule`, `severity` (`breaking`, `warning` or `info`), `pointer` 
 
 ## CLI
 
+Run it from a clone of this repository:
+
 ```sh
-openapi-diff <base> <head> [--format text|json] [--fail-on breaking|warning|none]
+npm ci && npm run build
+node dist/bin.js old.json new.json
+```
+
+```sh
+node dist/bin.js <base> <head> [--format text|json] [--fail-on breaking|warning|none]
 ```
 
 The command is implemented in `src/bin.ts`. `--fail-on` defaults to `breaking`. Exit codes: `0` when no change reaches `--fail-on`, `1` when one does, `2` for usage errors and for unreadable, unparsable or oversized input.

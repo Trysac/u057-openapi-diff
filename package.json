@@ -21,6 +21,9 @@
       "import": "./dist/index.js"
     }
   },
+  "bin": {
+    "openapi-diff": "dist/bin.js"
+  },
   "files": [
     "dist"
   ],
